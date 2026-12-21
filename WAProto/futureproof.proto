@@ -1,0 +1,54 @@
+syntax = "proto3";
+package proto;
+
+// ============================================================================
+// WhatsApp Android 2.27.2.2 — Futureproof additions (extend wbails-v2 WAProto)
+// Analyzed via adb + smali/dex on com.whatsapp 2.27.2.2 (versionCode 270200200)
+// Base: https://github.com/XazepysK/wbails-v2 (WAProto v2.3000.1052536159)
+// ============================================================================
+
+// Wrapper untuk pesan yang belum dapat di-parse oleh client lama (field 1 = inner Message)
+message FutureProofMessage {
+    optional Message message = 1;
+}
+
+// Mode chat future-proof (MessageContextInfo field 23)
+message ChatModeFutureProof {
+    optional int32 chatMode = 1; // 1=NOTIFIED, 2=READ_ONLY, 3=BLOCKED
+}
+
+// Sinyal chat future-proof yang tersimpan di DB (tabel chat_future_proof_signal)
+message ChatFutureProofSignal {
+    optional int64 chatRowId = 1;
+    optional int32 fpVersion = 2;
+    optional int32 fpType = 3;
+    optional int32 chatMode = 4;
+    optional bytes fpBlob = 5;
+    optional bool parsable = 6;
+}
+
+// Nilai yang diterima dari incoming chat-future-proof/ stanza
+message IncomingChatFutureProofValues {
+    optional int32 fpVersion = 1;
+}
+
+// ============================================================================
+// Extensions ke Message (LX/DAz) — field baru di 2.27.2.2
+// ============================================================================
+//   139 vpcRequestMessage
+//   140 instantVideoMessage
+//   141 paymentDetailsMessage
+//   142 audioStickerPackMessage (FutureProofMessage wrapper)
+// ============================================================================
+
+// ============================================================================
+// Extensions ke MessageContextInfo (LX/DAx) — field baru di 2.27.2.2
+// ============================================================================
+//   23 chatModeFutureProof (int32)
+// ============================================================================
+
+// ============================================================================
+// Extensions ke WebMessageInfo (LX/DAr) — field baru di 2.27.2.2
+// ============================================================================
+//   85 groupHistoryLastCountedMessageTimestamp (uint64)
+// ============================================================================
